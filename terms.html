@@ -15,7 +15,7 @@
   <meta name="text-scale" content="scale">
   <title>Terms &amp; Disclosures | [Clinic Name]</title>
   <meta name="description" content="Medical disclaimer, NMC/MMC advertising compliance, DMR Act, PCPNDT Act, and AI content disclosures for [Clinic Name], Maharashtra.">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body data-page="terms">
   <a href="#terms-title" class="skip-link visually-hidden" data-i18n="skip">Skip to content</a>
@@ -79,28 +79,29 @@
 
   <p id="a11y-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
 
-  <div class="container">
-    <header class="clinic-header">
-      <p class="status-line">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span data-i18n="statusLine">Maharashtra · Registration Active</span>
-      </p>
-      <p class="site-brand"><a href="index.html" data-i18n="clinicName">[Clinic Name]</a></p>
-      <p class="doctor-line">
-        <strong data-i18n="doctorName">Dr. [Full Name]</strong>
-        <span class="qual"> · <span data-i18n="qualifications">[MBBS, MD/MS]</span></span>
-      </p>
-
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" focusable="false">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </span>
+        <span data-i18n="clinicName">[Clinic Name]</span>
+      </a>
       <nav aria-label="Primary navigation" id="primary-nav">
         <ul>
           <li><a href="index.html" data-i18n="navHome">Clinic</a></li>
+          <li><a href="index.html#doctors" data-i18n="navDoctors">Doctors</a></li>
           <li><a href="index.html#rates" data-i18n="navRates">Rates</a></li>
           <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
           <li><a href="terms.html" aria-current="page" data-i18n="navTerms">Terms</a></li>
         </ul>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <div class="container">
     <main>
       <a href="index.html" class="back-link" data-i18n="backHome">← Back to Clinic</a>
       <h1 id="terms-title" class="page-title" tabindex="-1" data-i18n="termsHeading">Terms &amp; Disclosures</h1>
@@ -161,23 +162,38 @@
         </div>
       </div>
     </main>
-
-    <footer class="site-footer">
-      <div class="footer-row">
-        <p>
-          <strong data-i18n="footerDoctor">Dr. [Full Name]</strong> · <span data-i18n="footerQual">[MBBS, MD/MS]</span> ·
-          <span>MMC [MMC/XXXX/XXXX]</span> · <span>NMR [NMR-ID]</span>
-        </p>
-        <div class="footer-links">
-          <a href="index.html" data-i18n="navHome">Clinic</a>
-          <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
-          <a href="terms.html" data-i18n="navTerms">Terms</a>
-        </div>
-      </div>
-      <p data-i18n="footerNote">© [Year] [Clinic Name] · [City], Maharashtra</p>
-    </footer>
   </div>
 
-  <script src="app.js?v=4" defer></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-brand" data-i18n="clinicName">[Clinic Name]</p>
+          <p><span data-i18n="streetAddr">[Building, Street, Area]</span>, <span data-i18n="cityAddr">[City], Maharashtra – [PIN]</span></p>
+          <p><a href="tel:+91XXXXXXXXXX">[+91 XXXXXXXXXX]</a> · <a href="mailto:clinic@example.com">[clinic@example.com]</a></p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footerCredHeading">Registration</p>
+          <p><strong data-i18n="doc1Name">Dr. [Full Name 1]</strong> · MMC [MMC/XXXX/0001]</p>
+          <p><strong data-i18n="doc2Name">Dr. [Full Name 2]</strong> · MMC [MMC/XXXX/0002]</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" data-i18n="footerLinksHeading">Links</p>
+          <ul>
+            <li><a href="index.html" data-i18n="navHome">Clinic</a></li>
+            <li><a href="index.html#rates" data-i18n="navRates">Rates</a></li>
+            <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
+            <li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footerNote">© [Year] [Clinic Name] · [City], Maharashtra</p>
+        <p class="footer-credit"><span data-i18n="footerCreditPrefix">Designed and developed by</span> <strong>Cindral</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>
