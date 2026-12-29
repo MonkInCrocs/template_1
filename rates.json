@@ -1,0 +1,59 @@
+{
+  "currency": "INR",
+  "symbol": "₹",
+  "effectiveFrom": "2026-12-29",
+  "lastUpdated": "2026-12-29",
+  "translation": {
+    "provider": "google-translate-v2",
+    "endpoint": "https://translation.googleapis.com/language/translate/v2",
+    "proxyUrl": "",
+    "apiKey": ""
+  },
+  "items": [
+    {
+      "uid": "RATE-0001",
+      "name": "New OPD Consultation",
+      "fee": 500
+    },
+    {
+      "uid": "RATE-0002",
+      "name": "Follow-up Consultation (within 7 days)",
+      "fee": 300
+    },
+    {
+      "uid": "RATE-0003",
+      "name": "Blood Pressure Check",
+      "fee": 50
+    },
+    {
+      "uid": "RATE-0004",
+      "name": "Random Blood Sugar (Strip Test)",
+      "fee": 100
+    },
+    {
+      "uid": "RATE-0005",
+      "name": "Injection Administration (excluding medicine)",
+      "fee": 100
+    },
+    {
+      "uid": "RATE-0006",
+      "name": "Minor Wound Dressing",
+      "fee": 200
+    },
+    {
+      "uid": "RATE-0007",
+      "name": "ECG (if available)",
+      "fee": 300
+    },
+    {
+      "uid": "RATE-0008",
+      "name": "Nebulization (per session, excluding medicine)",
+      "fee": 150
+    },
+    {
+      "uid": "RATE-0009",
+      "name": "Medical / Fitness Certificate",
+      "fee": 200
+    }
+  ]
+}

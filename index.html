@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "dark" || savedScheme === "light dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <meta name="text-scale" content="scale">
+  <title>[Clinic Name] | Dr. [Full Name] — Standalone Clinic</title>
+  <meta name="description" content="Factual clinic details, timings, qualifications, registration number, and trilingual rate list for Dr. [Full Name], [City], Maharashtra.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <a href="#clinic-name" class="skip-link visually-hidden" data-i18n="skip">Skip to main content</a>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div id="lang-group" class="control-group" role="group" aria-label="Language">
+        <span class="control-label" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path>
+          </svg>
+          <span data-i18n="langLabel">Language</span>
+        </span>
+        <div class="btn-group">
+          <button type="button" data-lang-btn="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang-btn="mr" lang="mr" aria-pressed="false">मराठी</button>
+          <button type="button" data-lang-btn="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+
+      <details class="a11y-panel">
+        <summary>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M5 9h14"></path>
+            <path d="M12 9v5"></path>
+            <path d="m9 20 3-6 3 6"></path>
+          </svg>
+          <span data-i18n="a11yToggle">Accessibility</span>
+        </summary>
+        <div id="a11y-toolbar" class="a11y-options" role="toolbar" focusgroup="toolbar wrap" aria-label="Accessibility controls">
+          <div id="size-group" class="control-group" role="group" aria-label="Text size">
+            <span class="control-label" aria-hidden="true" data-i18n="sizeLabel">Text size</span>
+            <div class="btn-group">
+              <button type="button" data-size-btn="default" aria-pressed="true" data-i18n="sizeDefault">Default</button>
+              <button type="button" data-size-btn="large" aria-pressed="false" data-i18n="sizeLarge">Large</button>
+              <button type="button" data-size-btn="larger" aria-pressed="false" data-i18n="sizeLarger">Larger</button>
+            </div>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="theme-group" class="control-group" role="group" aria-label="Theme">
+            <span class="control-label" aria-hidden="true" data-i18n="themeLabel">Theme</span>
+            <div class="btn-group">
+              <button type="button" data-theme-btn="light" aria-pressed="true" data-i18n="themeLight">Light</button>
+              <button type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+              <button type="button" data-theme-btn="system" aria-pressed="false">System</button>
+            </div>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="reading-group" class="control-group" role="group" aria-label="Reading options">
+            <span class="control-label" aria-hidden="true" data-i18n="displayLabel">Reading</span>
+            <button type="button" id="contrast-btn" aria-pressed="false" data-i18n="highContrast">High contrast</button>
+            <button type="button" id="spacing-btn" aria-pressed="false" data-i18n="extraSpacing">Extra spacing</button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="actions-group" class="control-group" role="group" aria-label="Page actions">
+            <button type="button" id="print-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 9V2h12v7"></path>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span data-i18n="printPage">Print</span>
+            </button>
+            <button type="button" id="reset-btn" data-i18n="resetA11y">Reset</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <p id="a11y-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <div class="container">
+    <header class="clinic-header">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Standalone Medical Clinic · Maharashtra</p>
+          <h1 id="clinic-name" tabindex="-1" data-i18n="clinicName">[Clinic Name]</h1>
+          <p class="doctor-line">
+            <strong data-i18n="doctorName">Dr. [Full Name]</strong>
+            <span class="qual"> — <span data-i18n="qualifications">[MBBS, MD/MS or other NMC/MMC-recognized qualifications]</span></span>
+          </p>
+        </div>
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="regStatusBadge">Registration: Active</span>
+        </span>
+      </div>
+
+      <dl class="credentials-strip">
+        <div class="cred-item">
+          <dt data-i18n="mmcLabel">MMC Registration No.</dt>
+          <dd>[MMC/XXXX/XXXX]</dd>
+        </div>
+        <div class="cred-item">
+          <dt data-i18n="nmrLabel">NMR ID</dt>
+          <dd>[NMR-ID]</dd>
+        </div>
+        <div class="cred-item">
+          <dt data-i18n="estLabel">Clinical Establishment Reg. No.</dt>
+          <dd>[Reg. No.] · <span data-i18n="estAuthority">[Local Authority]</span></dd>
+        </div>
+      </dl>
+
+      <nav aria-label="Primary navigation" id="primary-nav">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="navHome">Clinic Home</a></li>
+          <li><a href="#details" data-i18n="navDetails">Details &amp; Timings</a></li>
+          <li><a href="#rates" data-i18n="navRates">Rate List (EN / मराठी / हिन्दी)</a></li>
+          <li><a href="#grievance" data-i18n="navGrievance">Grievance &amp; Authority</a></li>
+          <li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="navTerms">Terms &amp; Disclosures</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="notice" role="note">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <div>
+          <strong data-i18n="emergencyTitle">Emergency Notice:</strong>
+          <span data-i18n="emergencyBefore">This website is for factual clinic information only and is not monitored for emergencies. Call</span>
+          <a href="tel:108">108</a> <span data-i18n="orWord">or</span> <a href="tel:112">112</a><span data-i18n="emergencyAfter">, or visit the nearest hospital emergency department.</span>
+        </div>
+      </div>
+
+      <section id="details">
+        <h2 data-i18n="detailsHeading">Clinic Details &amp; Timings</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="addressHeading">Address &amp; Contact</span>
+            </h3>
+            <div>
+              <address>
+                <strong data-i18n="clinicNameAddr">[Clinic Name]</strong><br>
+                <span data-i18n="streetAddr">[Shop/Flat No., Building Name, Street/Area]</span><br>
+                <span data-i18n="cityAddr">[City], Maharashtra – [PIN Code]</span>
+              </address>
+              <dl>
+                <div>
+                  <dt data-i18n="phoneLabel">Phone</dt>
+                  <dd><a href="tel:+91XXXXXXXXXX">[+91 XXXXXXXXXX]</a></dd>
+                </div>
+                <div>
+                  <dt data-i18n="emailLabel">Email</dt>
+                  <dd><a href="mailto:clinic@example.com">[clinic@example.com]</a></dd>
+                </div>
+                <div>
+                  <dt data-i18n="spokenLangLabel">Languages Spoken</dt>
+                  <dd data-i18n="spokenLangValue">English, Marathi, Hindi</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span data-i18n="timingsHeading">Consultation Timings</span>
+            </h3>
+            <dl>
+              <div>
+                <dt data-i18n="monSatLabel">Monday – Saturday</dt>
+                <dd>
+                  <span data-i18n="morningHours">Morning: [10:00 AM – 01:30 PM]</span><br>
+                  <span data-i18n="eveningHours">Evening: [05:30 PM – 09:00 PM]</span>
+                </dd>
+              </div>
+              <div>
+                <dt data-i18n="sundayLabel">Sunday &amp; Public Holidays</dt>
+                <dd data-i18n="sundayValue">Closed [or specify hours]</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <article class="card card-single">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+              <circle cx="20" cy="10" r="2"></circle>
+            </svg>
+            <span data-i18n="servicesHeading">Scope of Services (Factual Summary)</span>
+          </h3>
+          <ul>
+            <li data-i18n="service1">General outpatient (OPD) consultation — [Allopathy / Ayurveda / Homoeopathy / etc.]</li>
+            <li data-i18n="service2">Routine follow-up and prescription review</li>
+            <li data-i18n="service3">Basic clinic procedures (e.g., dressing, injection administration, blood pressure &amp; blood glucose check)</li>
+            <li data-i18n="service4">[Add or remove factual services actually provided at the clinic]</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="rates">
+        <h2 data-i18n="ratesHeading">Rate List / दरपत्रक / दर सूची</h2>
+        <p class="meta" data-i18n="ratesIntro">
+          Published in English, Marathi, and Hindi in accordance with the transparency requirements of the Maharashtra Clinical Establishments framework. No charges exceed the displayed rates. Itemized bills are issued for all services.
+        </p>
+        <div class="date-meta">
+          <span><strong data-i18n="effectiveLabel">Effective from:</strong> <time datetime="2026-12-29" data-i18n="datePlaceholder1">[DD Month YYYY]</time></span>
+          <span><strong data-i18n="updatedLabel">Last updated:</strong> <time datetime="2026-12-29" data-i18n="datePlaceholder2">[DD Month YYYY]</time></span>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rates-caption">
+          <table>
+            <caption id="rates-caption" data-i18n="ratesCaption">Standard clinic fee schedule (English, मराठी, हिन्दी)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="colEn">Service (English)</th>
+                <th scope="col" lang="mr">सेवा (मराठी)</th>
+                <th scope="col" lang="hi">सेवा (हिन्दी)</th>
+                <th scope="col" class="price" data-i18n="colFee">Fee (₹) / शुल्क</th>
+              </tr>
+            </thead>
+            <!-- Fallback rows (auto-replaced from rates.translated.json or rates.json over HTTP/HTTPS) -->
+            <tbody>
+              <tr data-uid="RATE-0001">
+                <th scope="row" lang="en">New OPD Consultation</th>
+                <td lang="mr">नवीन ओपीडी तपासणी</td>
+                <td lang="hi">नया ओपीडी परामर्श</td>
+                <td class="price">₹500</td>
+              </tr>
+              <tr data-uid="RATE-0002">
+                <th scope="row" lang="en">Follow-up Consultation (within 7 days)</th>
+                <td lang="mr">फॉलो-अप तपासणी (७ दिवसांच्या आत)</td>
+                <td lang="hi">फॉलो-अप परामर्श (7 दिनों के भीतर)</td>
+                <td class="price">₹300</td>
+              </tr>
+              <tr data-uid="RATE-0003">
+                <th scope="row" lang="en">Blood Pressure Check</th>
+                <td lang="mr">रक्तदाब तपासणी</td>
+                <td lang="hi">रक्तचाप जांच</td>
+                <td class="price">₹50</td>
+              </tr>
+              <tr data-uid="RATE-0004">
+                <th scope="row" lang="en">Random Blood Sugar (Strip Test)</th>
+                <td lang="mr">रक्तातील साखर तपासणी (स्ट्रिप)</td>
+                <td lang="hi">रक्त शर्करा जांच (स्ट्रिप)</td>
+                <td class="price">₹100</td>
+              </tr>
+              <tr data-uid="RATE-0005">
+                <th scope="row" lang="en">Injection Administration (excluding medicine)</th>
+                <td lang="mr">इंजेक्शन देणे (औषधाव्यतिरिक्त)</td>
+                <td lang="hi">इंजेक्शन लगाना (दवा छोड़कर)</td>
+                <td class="price">₹100</td>
+              </tr>
+              <tr data-uid="RATE-0006">
+                <th scope="row" lang="en">Minor Wound Dressing</th>
+                <td lang="mr">सामान्य जखम ड्रेसिंग</td>
+                <td lang="hi">सामान्य घाव ड्रेसिंग</td>
+                <td class="price">₹200</td>
+              </tr>
+              <tr data-uid="RATE-0007">
+                <th scope="row" lang="en">ECG (if available)</th>
+                <td lang="mr">ईसीजी (उपलब्ध असल्यास)</td>
+                <td lang="hi">ईसीजी (उपलब्ध होने पर)</td>
+                <td class="price">₹300</td>
+              </tr>
+              <tr data-uid="RATE-0008">
+                <th scope="row" lang="en">Nebulization (per session, excluding medicine)</th>
+                <td lang="mr">नेब्युलायझेशन (प्रति सत्र, औषधाव्यतिरिक्त)</td>
+                <td lang="hi">नेबुलाइजेशन (प्रति सत्र, दवा छोड़कर)</td>
+                <td class="price">₹150</td>
+              </tr>
+              <tr data-uid="RATE-0009">
+                <th scope="row" lang="en">Medical / Fitness Certificate</th>
+                <td lang="mr">वैद्यकीय / फिटनेस प्रमाणपत्र</td>
+                <td lang="hi">चिकित्सा / फिटनेस प्रमाणपत्र</td>
+                <td class="price">₹200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="grievance">
+        <h2 data-i18n="grievanceHeading">Grievance Redressal &amp; Supervising Authority</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              </svg>
+              <span data-i18n="officerHeading">Clinic Grievance Contact / Officer</span>
+            </h3>
+            <dl>
+              <div>
+                <dt data-i18n="nameLabel">Name</dt>
+                <dd data-i18n="officerName">[Dr. Full Name / Designated Person]</dd>
+              </div>
+              <div>
+                <dt data-i18n="phoneLabel2">Phone</dt>
+                <dd><a href="tel:+91XXXXXXXXXX">[+91 XXXXXXXXXX]</a></dd>
+              </div>
+              <div>
+                <dt data-i18n="emailLabel2">Email</dt>
+                <dd><a href="mailto:grievance@example.com">[grievance@example.com]</a></dd>
+              </div>
+              <div>
+                <dt data-i18n="addressLabel">Address</dt>
+                <dd data-i18n="sameAddress">[Same as clinic address]</dd>
+              </div>
+              <div>
+                <dt data-i18n="responseLabel">Response Window</dt>
+                <dd data-i18n="responseWindow">Within [7] working days</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <path d="M9 22v-4h6v4"></path>
+                <path d="M8 6h.01"></path>
+                <path d="M16 6h.01"></path>
+                <path d="M12 6h.01"></path>
+                <path d="M12 10h.01"></path>
+                <path d="M12 14h.01"></path>
+                <path d="M16 10h.01"></path>
+                <path d="M16 14h.01"></path>
+                <path d="M8 10h.01"></path>
+                <path d="M8 14h.01"></path>
+              </svg>
+              <span data-i18n="authorityHeading">Local Supervising Authority</span>
+            </h3>
+            <dl>
+              <div>
+                <dt data-i18n="officeLabel">Office</dt>
+                <dd data-i18n="officeValue">[Municipal Corporation Health Department / District Civil Surgeon Office]</dd>
+              </div>
+              <div>
+                <dt data-i18n="addressLabel2">Address</dt>
+                <dd data-i18n="authorityAddress">[Office Address, City, Maharashtra]</dd>
+              </div>
+              <div>
+                <dt data-i18n="helplineLabel">Phone / Helpline</dt>
+                <dd data-i18n="helplineValue">[Official Helpline Number]</dd>
+              </div>
+              <div>
+                <dt data-i18n="cellLabel">Grievance Redressal Cell</dt>
+                <dd data-i18n="cellValue">[Cell Phone / Email]</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <p class="portal-links">
+          <span data-i18n="portalsLabel">Official regulatory portals:</span>
+          <a href="https://maharashtramedicalcouncil.org.in/" target="_blank" rel="noopener noreferrer" data-i18n="portalMMC">Maharashtra Medical Council (MMC)</a>
+          <a href="https://www.nmc.org.in/" target="_blank" rel="noopener noreferrer" data-i18n="portalNMC">National Medical Commission (NMC)</a>
+          <a href="https://arogya.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="portalMH">Public Health Dept., Maharashtra</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong data-i18n="footerDoctor">Dr. [Full Name]</strong> · <span data-i18n="footerQual">[MBBS, MD/MS — Recognized Qualifications]</span> ·
+        <strong data-i18n="footerMMC">MMC Reg. No.:</strong> [MMC/XXXX/XXXX] ·
+        <strong data-i18n="footerNMR">NMR ID:</strong> [NMR-ID]
+      </p>
+      <p>
+        <span data-i18n="footerAddress">[Clinic Name], [Full Address, City, Maharashtra – PIN Code]</span> ·
+        <span data-i18n="footerPhone">Phone:</span> <a href="tel:+91XXXXXXXXXX">[+91 XXXXXXXXXX]</a> ·
+        <span data-i18n="footerEmail">Email:</span> <a href="mailto:clinic@example.com">[clinic@example.com]</a>
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="navTerms">Terms &amp; Disclosures</a>
+      </div>
+      <p data-i18n="footerNote">© [Year] [Clinic Name]. Replace all bracketed placeholders and verify details with local counsel before publishing.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

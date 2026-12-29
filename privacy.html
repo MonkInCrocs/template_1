@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "dark" || savedScheme === "light dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <meta name="text-scale" content="scale">
+  <title>Privacy Policy &amp; Data Protection Notice | [Clinic Name]</title>
+  <meta name="description" content="Privacy policy and DPDP Act, 2023 data protection notice for [Clinic Name], Maharashtra.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="privacy">
+  <a href="#privacy-title" class="skip-link visually-hidden" data-i18n="skip">Skip to main content</a>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div id="lang-group" class="control-group" role="group" aria-label="Language">
+        <span class="control-label" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path>
+          </svg>
+          <span data-i18n="langLabel">Language</span>
+        </span>
+        <div class="btn-group">
+          <button type="button" data-lang-btn="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang-btn="mr" lang="mr" aria-pressed="false">मराठी</button>
+          <button type="button" data-lang-btn="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+
+      <details class="a11y-panel">
+        <summary>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M5 9h14"></path>
+            <path d="M12 9v5"></path>
+            <path d="m9 20 3-6 3 6"></path>
+          </svg>
+          <span data-i18n="a11yToggle">Accessibility</span>
+        </summary>
+        <div id="a11y-toolbar" class="a11y-options" role="toolbar" focusgroup="toolbar wrap" aria-label="Accessibility controls">
+          <div id="size-group" class="control-group" role="group" aria-label="Text size">
+            <span class="control-label" aria-hidden="true" data-i18n="sizeLabel">Text size</span>
+            <div class="btn-group">
+              <button type="button" data-size-btn="default" aria-pressed="true" data-i18n="sizeDefault">Default</button>
+              <button type="button" data-size-btn="large" aria-pressed="false" data-i18n="sizeLarge">Large</button>
+              <button type="button" data-size-btn="larger" aria-pressed="false" data-i18n="sizeLarger">Larger</button>
+            </div>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="theme-group" class="control-group" role="group" aria-label="Theme">
+            <span class="control-label" aria-hidden="true" data-i18n="themeLabel">Theme</span>
+            <div class="btn-group">
+              <button type="button" data-theme-btn="light" aria-pressed="true" data-i18n="themeLight">Light</button>
+              <button type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+              <button type="button" data-theme-btn="system" aria-pressed="false">System</button>
+            </div>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="reading-group" class="control-group" role="group" aria-label="Reading options">
+            <span class="control-label" aria-hidden="true" data-i18n="displayLabel">Reading</span>
+            <button type="button" id="contrast-btn" aria-pressed="false" data-i18n="highContrast">High contrast</button>
+            <button type="button" id="spacing-btn" aria-pressed="false" data-i18n="extraSpacing">Extra spacing</button>
+          </div>
+
+          <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div id="actions-group" class="control-group" role="group" aria-label="Page actions">
+            <button type="button" id="print-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 9V2h12v7"></path>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span data-i18n="printPage">Print</span>
+            </button>
+            <button type="button" id="reset-btn" data-i18n="resetA11y">Reset</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <p id="a11y-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <div class="container">
+    <header class="clinic-header">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Standalone Medical Clinic · Maharashtra</p>
+          <p class="site-brand"><a href="index.html" data-i18n="clinicName">[Clinic Name]</a></p>
+          <p class="doctor-line">
+            <strong data-i18n="doctorName">Dr. [Full Name]</strong>
+            <span class="qual"> — <span data-i18n="qualifications">[MBBS, MD/MS or other NMC/MMC-recognized qualifications]</span></span>
+          </p>
+        </div>
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="regStatusBadge">Registration: Active</span>
+        </span>
+      </div>
+
+      <nav aria-label="Primary navigation" id="primary-nav">
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Clinic Home</a></li>
+          <li><a href="index.html#rates" data-i18n="navRates">Rate List (EN / मराठी / हिन्दी)</a></li>
+          <li><a href="privacy.html" aria-current="page" data-i18n="navPrivacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="navTerms">Terms &amp; Disclosures</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <a href="index.html" class="back-link" data-i18n="backHome">← Back to Clinic Home</a>
+      <h1 id="privacy-title" class="page-title" tabindex="-1" data-i18n="privacyHeading">Privacy Policy / Data Protection Notice</h1>
+      <p class="meta" data-i18n="privacySubtitle">Issued in accordance with the Digital Personal Data Protection (DPDP) Act, 2023 and applicable rules.</p>
+      <div class="date-meta">
+        <span><strong data-i18n="updatedLabel">Last updated:</strong> <time datetime="2026-12-29" data-i18n="datePlaceholder3">[DD Month YYYY]</time></span>
+      </div>
+
+      <article class="card legal-card">
+        <div class="legal-section">
+          <h2 data-i18n="priv1Title">1. Data Fiduciary</h2>
+          <p data-i18n="priv1Body">[Clinic Name] (Dr. [Full Name]), [Full Address, City, Maharashtra – PIN Code].</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv2Title">2. Website Data Collection</h2>
+          <p data-i18n="priv2Body">This informational website does not collect personal data through online forms, user accounts, or advertising trackers. Language and accessibility preferences are stored only locally in your browser if storage is available.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv3Title">3. Direct Inquiries</h2>
+          <p data-i18n="priv3Body">If you contact the clinic directly by phone, email, or in person, any personal details you share (such as your name and phone number) are used solely to respond to your inquiry, provide care, and maintain records required under applicable medical laws. We do not sell personal data or use it for third-party advertising.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv4Title">4. Consent &amp; Security</h2>
+          <p data-i18n="priv4Body">Personal data shared with the clinic is handled with reasonable technical and organizational safeguards and retained only as needed for care or as required by law. You may withdraw consent where applicable (withdrawal does not affect mandatory legal record-keeping).</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv5Title">5. Your Rights</h2>
+          <p data-i18n="priv5Body">Under the Digital Personal Data Protection (DPDP) Act, 2023, you may request access to, correction of, or erasure of your personal data (subject to mandatory clinical record retention rules), or submit a grievance to the Clinic Grievance Officer listed below. You also have the right to escalate unresolved complaints to the Data Protection Board of India.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv6Title">6. Data Breaches</h2>
+          <p data-i18n="priv6Body">In the event of a personal data breach, affected individuals and the Data Protection Board of India will be notified as required by law.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 data-i18n="priv7Title">7. Grievance Contact</h2>
+          <p data-i18n="priv7Body">For privacy requests or grievances, contact [Dr. Full Name / Designated Person] at [+91 XXXXXXXXXX] or [grievance@example.com]. Expected response window: within [7] working days.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong data-i18n="footerDoctor">Dr. [Full Name]</strong> · <span data-i18n="footerQual">[MBBS, MD/MS — Recognized Qualifications]</span> ·
+        <strong data-i18n="footerMMC">MMC Reg. No.:</strong> [MMC/XXXX/XXXX] ·
+        <strong data-i18n="footerNMR">NMR ID:</strong> [NMR-ID]
+      </p>
+      <p>
+        <span data-i18n="footerAddress">[Clinic Name], [Full Address, City, Maharashtra – PIN Code]</span> ·
+        <span data-i18n="footerPhone">Phone:</span> <a href="tel:+91XXXXXXXXXX">[+91 XXXXXXXXXX]</a> ·
+        <span data-i18n="footerEmail">Email:</span> <a href="mailto:clinic@example.com">[clinic@example.com]</a>
+      </p>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Clinic Home</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="navTerms">Terms &amp; Disclosures</a>
+      </div>
+      <p data-i18n="footerNote">© [Year] [Clinic Name]. Replace all bracketed placeholders and verify details with local counsel before publishing.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
