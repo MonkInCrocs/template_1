@@ -414,7 +414,7 @@ button,
   }
 
   button[aria-pressed="true"]:hover,
-  nav a[aria-current="page"]:hover {
+  nav a[aria-current]:hover {
     background-color: var(--accent-hover);
     border-color: var(--accent-hover);
     color: var(--accent-text);
@@ -669,7 +669,7 @@ nav a {
   text-decoration: none;
 }
 
-nav a[aria-current="page"] {
+nav a[aria-current] {
   background-color: var(--accent);
   color: var(--accent-text);
   border-color: var(--accent);
@@ -1675,7 +1675,7 @@ tbody tr:hover td {
   }
 
   button[aria-pressed="true"],
-  nav a[aria-current="page"] {
+  nav a[aria-current] {
     background-color: Highlight;
     color: HighlightText;
     border: 2px solid Highlight;

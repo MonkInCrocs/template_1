@@ -12,7 +12,7 @@
       readingGroupAria: "Reading options",
       actionsGroupAria: "Page actions",
       skip: "Skip to content",
-      backHome: "← Back to Clinic",
+      backHome: "← Back to Home",
       a11yToggle: "Accessibility",
       sizeLabel: "Text",
       sizeDefault: "Normal",
@@ -39,7 +39,7 @@
       nmrLabel: "NMR ID",
       estLabel: "Establishment Reg.",
       estAuthority: "[Local Authority]",
-      navHome: "Clinic",
+      navHome: "Home",
       navDoctors: "Doctors",
       navDetails: "Timings",
       navRates: "Rates",
@@ -201,7 +201,7 @@
       nmrLabel: "NMR क्र.",
       estLabel: "आस्थापना नोंदणी",
       estAuthority: "[स्थानिक प्राधिकरण]",
-      navHome: "क्लिनिक",
+      navHome: "मुख्यपृष्ठ",
       navDoctors: "डॉक्टर",
       navDetails: "वेळा",
       navRates: "दरपत्रक",
@@ -363,7 +363,7 @@
       nmrLabel: "NMR आईडी",
       estLabel: "संस्थान पंजीकरण",
       estAuthority: "[स्थानीय प्राधिकरण]",
-      navHome: "क्लिनिक",
+      navHome: "होम",
       navDoctors: "डॉक्टर",
       navDetails: "समय",
       navRates: "दर सूची",
@@ -997,7 +997,81 @@
     });
   }
 
+  // Track active nav link on home page (Home vs #doctors / #details / #rates / #grievance)
+  function initActiveNavTracking() {
+    if (pageKey !== "home" || !navEl) return;
+    const links = Array.from(navEl.querySelectorAll("a"));
+    const homeLink = links.find(function (a) { return a.getAttribute("href") === "index.html"; });
+    const sectionPairs = links
+      .map(function (a) {
+        const href = a.getAttribute("href") || "";
+        if (!href.startsWith("#")) return null;
+        const target = document.getElementById(href.slice(1));
+        return target ? { link: a, section: target, hash: href } : null;
+      })
+      .filter(Boolean);
+
+    if (!sectionPairs.length) return;
+
+    function setActive(activeLink, currentValue) {
+      links.forEach(function (a) {
+        if (a === activeLink) a.setAttribute("aria-current", currentValue);
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    function syncFromHash() {
+      const hash = window.location.hash;
+      const match = sectionPairs.find(function (p) { return p.hash === hash; });
+      if (match) setActive(match.link, "location");
+      else if (homeLink) setActive(homeLink, "page");
+    }
+
+    let clickLockUntil = 0;
+
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        const href = a.getAttribute("href") || "";
+        if (href.startsWith("#")) {
+          clickLockUntil = Date.now() + 700;
+          setActive(a, "location");
+        } else if (href === "index.html") {
+          clickLockUntil = Date.now() + 700;
+          setActive(a, "page");
+        }
+      });
+    });
+
+    window.addEventListener("hashchange", syncFromHash);
+
+    function syncFromScroll() {
+      if (Date.now() < clickLockUntil) return;
+      const triggerY = 160;
+      let active = null;
+      for (let i = 0; i < sectionPairs.length; i++) {
+        const rect = sectionPairs[i].section.getBoundingClientRect();
+        if (rect.top <= triggerY) active = sectionPairs[i];
+      }
+      if (active) setActive(active.link, "location");
+      else if (homeLink) setActive(homeLink, "page");
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        syncFromScroll();
+        ticking = false;
+      });
+    }, { passive: true });
+
+    if (window.location.hash) syncFromHash();
+    else syncFromScroll();
+  }
+
   document.querySelectorAll('[role="toolbar"]').forEach(initToolbarFallback);
+  initActiveNavTracking();
 
   applyLanguage(readStorage(STORAGE_KEYS.lang) || "en", false);
   applyTextSize(readStorage(STORAGE_KEYS.size) || "default", false);
