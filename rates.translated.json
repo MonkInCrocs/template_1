@@ -1,0 +1,108 @@
+{
+  "currency": "INR",
+  "symbol": "₹",
+  "effectiveFrom": "2026-12-29",
+  "lastUpdated": "2026-12-29",
+  "provider": "google-apps-script",
+  "generatedAt": "2026-12-29T07:24:39.062Z",
+  "items": [
+    {
+      "uid": "RATE-0001",
+      "name": "New OPD Consultation",
+      "mr": "नवीन बाह्यरुग्ण विभाग सल्लामसलत",
+      "hi": "नई ओपीडी परामर्श",
+      "fee": 500
+    },
+    {
+      "uid": "RATE-0002",
+      "name": "Follow-up Consultation (within 7 days)",
+      "mr": "पुढील सल्लामसलत (७ दिवसांच्या आत)",
+      "hi": "अनुवर्ती परामर्श (7 दिनों के भीतर)",
+      "fee": 300
+    },
+    {
+      "uid": "RATE-0003",
+      "name": "Blood Pressure Check",
+      "mr": "रक्तदाब तपासणी",
+      "hi": "रक्तचाप की जाँच",
+      "fee": 50
+    },
+    {
+      "uid": "RATE-0004",
+      "name": "Random Blood Sugar (Strip Test)",
+      "mr": "रक्तातील साखरेची यादृच्छिक चाचणी (स्ट्रिप टेस्ट)",
+      "hi": "अनियमित रक्त शर्करा (स्ट्रिप टेस्ट)",
+      "fee": 100
+    },
+    {
+      "uid": "RATE-0005",
+      "name": "Injection Administration (excluding medicine)",
+      "mr": "इंजेक्शन देणे (औषध वगळून)",
+      "hi": "इंजेक्शन द्वारा प्रशासन (दवा को छोड़कर)",
+      "fee": 100
+    },
+    {
+      "uid": "RATE-0006",
+      "name": "Minor Wound Dressing",
+      "mr": "किरकोळ जखमेची पट्टी",
+      "hi": "छोटे घाव की ड्रेसिंग",
+      "fee": 200
+    },
+    {
+      "uid": "RATE-0007",
+      "name": "ECG (if available)",
+      "mr": "ईसीजी (उपलब्ध असल्यास)",
+      "hi": "ईसीजी (यदि उपलब्ध हो)",
+      "fee": 300
+    },
+    {
+      "uid": "RATE-0008",
+      "name": "Nebulization (per session, excluding medicine)",
+      "mr": "नेब्युलायझेशन (प्रति सत्र, औषध वगळून)",
+      "hi": "नेबुलाइजेशन (प्रति सत्र, दवा को छोड़कर)",
+      "fee": 150
+    },
+    {
+      "uid": "RATE-0009",
+      "name": "Medical / Fitness Certificate",
+      "mr": "वैद्यकीय / फिटनेस प्रमाणपत्र",
+      "hi": "चिकित्सा/फिटनेस प्रमाणपत्र",
+      "fee": 200
+    },
+    {
+      "uid": "RATE-0010",
+      "name": "IV Fluid Administration (excluding consumables)",
+      "mr": "IV द्रवपदार्थ देणे (वापरल्या जाणाऱ्या वस्तू वगळून)",
+      "hi": "IV द्रव प्रशासन (उपभोग्य सामग्रियों को छोड़कर)",
+      "fee": 350
+    },
+    {
+      "uid": "RATE-0011",
+      "name": "Suture Removal",
+      "mr": "टाके काढणे",
+      "hi": "टांके हटाना",
+      "fee": 150
+    },
+    {
+      "uid": "RATE-0012",
+      "name": "Ear Wax Removal (per ear)",
+      "mr": "कानातील मळ काढणे (प्रत्येक कानासाठी)",
+      "hi": "कान का मैल निकालना (प्रत्येक कान से)",
+      "fee": 250
+    },
+    {
+      "uid": "RATE-0013",
+      "name": "Pulse Oximetry (SpO2) Check",
+      "mr": "पल्स ऑक्सिमेट्री (SpO2) तपासणी",
+      "hi": "पल्स ऑक्सीमेट्री (SpO2) जांच",
+      "fee": 50
+    },
+    {
+      "uid": "RATE-0014",
+      "name": "Routine Health Check-up Consultation",
+      "mr": "नियमित आरोग्य तपासणी सल्ला",
+      "hi": "नियमित स्वास्थ्य जांच परामर्श",
+      "fee": 600
+    }
+  ]
+}
