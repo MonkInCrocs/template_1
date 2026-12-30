@@ -15,7 +15,7 @@
   <meta name="text-scale" content="scale">
   <title>[Clinic Name] | Dr. [Full Name]</title>
   <meta name="description" content="Clinic details, timings, qualifications, registration numbers, and trilingual rate list for Dr. [Full Name], [City], Maharashtra.">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body data-page="home">
   <a href="#clinic-name" class="skip-link visually-hidden" data-i18n="skip">Skip to content</a>
@@ -91,9 +91,9 @@
       </a>
       <nav aria-label="Primary navigation" id="primary-nav">
         <ul>
-          <li><a href="index.html" aria-current="page" data-i18n="navHome">Home</a></li>
-          <li><a href="#doctors" data-i18n="navDoctors">Doctors</a></li>
+          <li><a href="index.html" aria-current="page" data-i18n="navHome">About</a></li>
           <li><a href="#details" data-i18n="navDetails">Timings</a></li>
+          <li><a href="#doctors" data-i18n="navDoctors">Doctors</a></li>
           <li><a href="#rates" data-i18n="navRates">Rates</a></li>
           <li><a href="#grievance" data-i18n="navGrievance">Grievance</a></li>
           <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
@@ -106,10 +106,6 @@
   <div class="container">
     <main>
       <div class="hero-banner">
-        <p class="status-line">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="statusLine">Maharashtra · Registration Active</span>
-        </p>
         <h1 id="clinic-name" tabindex="-1" data-i18n="clinicName">[Clinic Name]</h1>
         <p class="doctor-line">
           <strong data-i18n="heroDoctors">Dr. [Full Name 1] &amp; Dr. [Full Name 2]</strong>
@@ -138,80 +134,10 @@
         </svg>
         <strong data-i18n="emergencyTitle">Emergency:</strong>
         <span data-i18n="emergencyBefore">Call</span>
-        <a href="tel:108">108</a> <span data-i18n="orWord">or</span> <a href="tel:112">112</a>
-        <span data-i18n="emergencyAfter">· Not monitored online.</span>
+        <a href="tel:108">108</a> <span data-i18n="emergencyAmb">for Ambulance</span>
+        <span aria-hidden="true">·</span>
+        <a href="tel:112">112</a> <span data-i18n="emergencyHelp">for General Helpline</span>
       </div>
-
-      <section id="doctors">
-        <div class="section-head">
-          <h2 data-i18n="doctorsHeading">Practising Doctors</h2>
-        </div>
-        <div class="doctors-grid">
-          <article class="doctor-card doctor-teal">
-            <div class="doctor-card-head">
-              <span class="doctor-avatar" aria-hidden="true">D1</span>
-              <div class="doctor-meta">
-                <h3 data-i18n="doc1Name">Dr. [Full Name 1]</h3>
-                <p class="doctor-qual" data-i18n="doc1Qual">[MBBS, MD — Medicine]</p>
-              </div>
-              <span class="doc-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-i18n="docStatusActive">Active</span>
-              </span>
-            </div>
-            <dl class="doctor-details">
-              <div>
-                <dt data-i18n="mmcLabel">MMC Reg. No.</dt>
-                <dd>[MMC/XXXX/0001]</dd>
-              </div>
-              <div>
-                <dt data-i18n="nmrLabel">NMR ID</dt>
-                <dd>[NMR-ID-0001]</dd>
-              </div>
-              <div>
-                <dt data-i18n="specialtyLabel">Specialty</dt>
-                <dd data-i18n="doc1Specialty">[General Medicine]</dd>
-              </div>
-              <div>
-                <dt data-i18n="timingsHeading">Hours</dt>
-                <dd data-i18n="doc1Hours">[Mon–Sat · 10:00 AM – 01:30 PM]</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="doctor-card doctor-emerald">
-            <div class="doctor-card-head">
-              <span class="doctor-avatar" aria-hidden="true">D2</span>
-              <div class="doctor-meta">
-                <h3 data-i18n="doc2Name">Dr. [Full Name 2]</h3>
-                <p class="doctor-qual" data-i18n="doc2Qual">[MBBS, DGO / MS]</p>
-              </div>
-              <span class="doc-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-i18n="docStatusActive">Active</span>
-              </span>
-            </div>
-            <dl class="doctor-details">
-              <div>
-                <dt data-i18n="mmcLabel">MMC Reg. No.</dt>
-                <dd>[MMC/XXXX/0002]</dd>
-              </div>
-              <div>
-                <dt data-i18n="nmrLabel">NMR ID</dt>
-                <dd>[NMR-ID-0002]</dd>
-              </div>
-              <div>
-                <dt data-i18n="specialtyLabel">Specialty</dt>
-                <dd data-i18n="doc2Specialty">[General Practice / Paediatrics]</dd>
-              </div>
-              <div>
-                <dt data-i18n="timingsHeading">Hours</dt>
-                <dd data-i18n="doc2Hours">[Mon–Sat · 05:30 PM – 09:00 PM]</dd>
-              </div>
-            </dl>
-          </article>
-        </div>
-      </section>
 
       <section id="details">
         <div class="section-head">
@@ -294,7 +220,83 @@
             ></iframe>
           </div>
         </div>
+      </section>
 
+      <section id="doctors">
+        <div class="section-head">
+          <h2 data-i18n="doctorsHeading">Practising Doctors</h2>
+        </div>
+        <div class="doctors-grid">
+          <article class="doctor-card doctor-teal">
+            <div class="doctor-photo" role="img" aria-label="Doctor 1 photo placeholder">
+              <!-- Replace placeholder contents with: <img src="doctor-1.jpg" alt="Dr. [Full Name 1]" width="320" height="400" loading="lazy"> -->
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20a7 7 0 0 1 14 0"></path>
+              </svg>
+              <span data-i18n="docPhotoLabel">Photo</span>
+            </div>
+            <div class="doctor-info">
+              <div class="doctor-meta">
+                <h3 data-i18n="doc1Name">Dr. [Full Name 1]</h3>
+                <p class="doctor-qual" data-i18n="doc1Qual">[MBBS, MD — Medicine]</p>
+              </div>
+              <dl class="doctor-details">
+                <div>
+                  <dt data-i18n="mmcLabel">MMC Reg. No.</dt>
+                  <dd>[MMC/XXXX/0001]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="nmrLabel">NMR ID</dt>
+                  <dd>[NMR-ID-0001]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="specialtyLabel">Specialty</dt>
+                  <dd data-i18n="doc1Specialty">[General Medicine]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="timingsHeading">Hours</dt>
+                  <dd data-i18n="doc1Hours">[Mon–Sat · 10:00 AM – 01:30 PM]</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="doctor-card doctor-emerald">
+            <div class="doctor-photo" role="img" aria-label="Doctor 2 photo placeholder">
+              <!-- Replace placeholder contents with: <img src="doctor-2.jpg" alt="Dr. [Full Name 2]" width="320" height="400" loading="lazy"> -->
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20a7 7 0 0 1 14 0"></path>
+              </svg>
+              <span data-i18n="docPhotoLabel">Photo</span>
+            </div>
+            <div class="doctor-info">
+              <div class="doctor-meta">
+                <h3 data-i18n="doc2Name">Dr. [Full Name 2]</h3>
+                <p class="doctor-qual" data-i18n="doc2Qual">[MBBS, DGO / MS]</p>
+              </div>
+              <dl class="doctor-details">
+                <div>
+                  <dt data-i18n="mmcLabel">MMC Reg. No.</dt>
+                  <dd>[MMC/XXXX/0002]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="nmrLabel">NMR ID</dt>
+                  <dd>[NMR-ID-0002]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="specialtyLabel">Specialty</dt>
+                  <dd data-i18n="doc2Specialty">[General Practice / Paediatrics]</dd>
+                </div>
+                <div>
+                  <dt data-i18n="timingsHeading">Hours</dt>
+                  <dd data-i18n="doc2Hours">[Mon–Sat · 05:30 PM – 09:00 PM]</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section id="services">
@@ -502,6 +504,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=9" defer></script>
+  <script src="app.js?v=13" defer></script>
 </body>
 </html>

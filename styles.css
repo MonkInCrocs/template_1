@@ -784,22 +784,22 @@ a[href^="tel:"] {
   max-inline-size: 70ch;
 }
 
-/* Practising Doctors section (2 flat cards side-by-side) */
+/* Practising Doctors — ID-card layout (large photo left, info right) */
 .doctors-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.15rem;
 }
 
 .doctor-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding: clamp(1.25rem, 2.8vw, 1.6rem);
+  display: grid;
+  grid-template-columns: clamp(8.5rem, 32%, 11.5rem) minmax(0, 1fr);
+  align-items: stretch;
   border-radius: var(--radius-md);
   background-color: var(--surface);
   border: var(--border-width) solid var(--border);
   border-block-start: 4px solid var(--doc-accent, var(--accent));
+  overflow: hidden;
 }
 
 .doctor-teal {
@@ -814,76 +814,75 @@ a[href^="tel:"] {
   --doc-fg: var(--emerald-text);
 }
 
-.doctor-card-head {
+.doctor-photo {
   display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-}
-
-.doctor-avatar {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-  border-radius: var(--radius-sm);
+  gap: 0.45rem;
+  min-block-size: 13.5rem;
   background-color: var(--doc-bg);
   color: var(--doc-fg);
-  border: var(--border-width) solid var(--border);
-  font-size: 0.95rem;
+  border-inline-end: var(--border-width) solid var(--border);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.doctor-photo .icon {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.doctor-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.doctor-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.95rem;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  min-inline-size: 0;
 }
 
 .doctor-meta {
   min-inline-size: 0;
-  flex: 1 1 auto;
 }
 
 .doctor-card h3 {
   margin: 0;
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+  font-size: clamp(1.12rem, 1rem + 0.4vw, 1.32rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -0.015em;
   text-transform: none;
   color: var(--text);
 }
 
 .doctor-qual {
-  margin: 0.2rem 0 0;
-  font-size: 0.88rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
-}
-
-.doc-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
-  background-color: var(--emerald-bg);
-  color: var(--emerald-text);
-  border: var(--border-width) solid var(--emerald-border);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .doctor-details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 0.8rem 1.25rem;
-  padding-block-start: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem 1.1rem;
+  padding-block-start: 0.9rem;
   border-block-start: var(--border-width) solid var(--border);
 }
 
 .doctor-details dt {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -892,16 +891,23 @@ a[href^="tel:"] {
 
 .doctor-details dd {
   margin: 0.15rem 0 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 30rem) {
-  .doctor-card-head {
-    flex-wrap: wrap;
+@media (max-width: 34rem) {
+  .doctor-card {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-photo {
+    min-block-size: 12rem;
+    aspect-ratio: 4 / 3;
+    border-inline-end: 0;
+    border-block-end: var(--border-width) solid var(--border);
   }
 }
 
@@ -1653,8 +1659,7 @@ tbody tr:hover td {
   .site-footer,
   .emergency-bar,
   .doctor-card,
-  .doctor-avatar,
-  .doc-status,
+  .doctor-photo,
   .info-grid,
   .map-card,
   .map-pin,
